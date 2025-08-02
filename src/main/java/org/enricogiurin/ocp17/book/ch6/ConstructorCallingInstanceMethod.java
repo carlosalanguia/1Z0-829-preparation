@@ -2,14 +2,14 @@ package org.enricogiurin.ocp17.book.ch6;
 
 public class ConstructorCallingInstanceMethod {
 
-  class MyClass {
+    class MyClass {
 
-    MyClass() {
-      hello();
-    }
+        MyClass() {
+            hello();
+        }
 
-    void hello() {
+        void hello() {
+        }
     }
-  }
 
 }

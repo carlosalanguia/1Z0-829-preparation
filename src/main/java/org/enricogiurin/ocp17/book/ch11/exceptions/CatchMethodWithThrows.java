@@ -4,52 +4,52 @@ import java.io.IOException;
 
 public class CatchMethodWithThrows {
 
-  void catchThrowingIOException() {
-    try {
-      throwingIOException();
-    } catch (IOException e) {
-      e.printStackTrace();
+    void catchThrowingIOException() {
+        try {
+            throwingIOException();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
-  }
 
-  void catchThrowingException() {
-    try {
-      throwingException();
-    } catch (Exception e) {
-      e.printStackTrace();
+    void catchThrowingException() {
+        try {
+            throwingException();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
-  }
 
-  void catchThrowingThrowable() throws Throwable {
-    throwingThrowable();
-  }
+    void catchThrowingThrowable() throws Throwable {
+        throwingThrowable();
+    }
 
-  //no need to handle
-  void catchThrowingError() {
-    throwingError();
-  }
-
-
-  void throwsThrowingException() throws Exception {
-    throwingException();
-  }
-
-  void throwsThrowingIOException() throws IOException {
-    throwingIOException();
-  }
+    //no need to handle
+    void catchThrowingError() {
+        throwingError();
+    }
 
 
-  private void throwingIOException() throws IOException {
-  }
+    void throwsThrowingException() throws Exception {
+        throwingException();
+    }
 
-  private void throwingException() throws Exception {
-  }
+    void throwsThrowingIOException() throws IOException {
+        throwingIOException();
+    }
 
-  private void throwingThrowable() throws Throwable {
-  }
 
-  private void throwingError() throws Error {
-  }
+    private void throwingIOException() throws IOException {
+    }
+
+    private void throwingException() throws Exception {
+    }
+
+    private void throwingThrowable() throws Throwable {
+    }
+
+    private void throwingError() throws Error {
+    }
 
 
 }

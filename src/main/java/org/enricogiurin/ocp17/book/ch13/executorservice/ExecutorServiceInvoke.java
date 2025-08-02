@@ -12,51 +12,51 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class ExecutorServiceInvoke {
 
-  private final AtomicInteger cnt = new AtomicInteger(0);
+    private final AtomicInteger cnt = new AtomicInteger(0);
 
-  public static void main(String[] args)
-      throws ExecutionException, InterruptedException, TimeoutException {
-    new ExecutorServiceInvoke().invokeAll();
-  }
-
-  private List<Callable<String>> buildActions() {
-    Callable<String> callable = () -> cnt.getAndIncrement() + "";
-    return List.of(callable, callable, callable);
-
-  }
-
-
-  void invokeAll() throws InterruptedException, ExecutionException, TimeoutException {
-    ExecutorService executorService = Executors.newSingleThreadExecutor();
-    List<Callable<String>> list = buildActions();
-    List<Future<String>> futures;
-    try {
-      //NOTE: it only accepts Collection<Callable<T>>
-      futures = executorService.invokeAll(list);
-    } finally {
-      executorService.shutdown();
+    public static void main(String[] args)
+            throws ExecutionException, InterruptedException, TimeoutException {
+        new ExecutorServiceInvoke().invokeAll();
     }
-    for (var c : futures) {
-      String message = c.get(1, TimeUnit.MINUTES);
-      //0, 1, 2
-      System.out.println(message);
-    }
-  }
 
-  void invokeAny() throws InterruptedException, ExecutionException {
-    ExecutorService executorService = Executors.newSingleThreadExecutor();
-    List<Callable<String>> list = buildActions();
-    String message;
-    try {
-      //NOTE: it only accepts Collection<Callable<T>>
-      //note that it returns not a future but the data
-      message = executorService.invokeAny(list);
-    } finally {
-      executorService.shutdown();
+    private List<Callable<String>> buildActions() {
+        Callable<String> callable = () -> cnt.getAndIncrement() + "";
+        return List.of(callable, callable, callable);
+
     }
-    //0
-    System.out.println(message);
-  }
+
+
+    void invokeAll() throws InterruptedException, ExecutionException, TimeoutException {
+        ExecutorService executorService = Executors.newSingleThreadExecutor();
+        List<Callable<String>> list = buildActions();
+        List<Future<String>> futures;
+        try {
+            //NOTE: it only accepts Collection<Callable<T>>
+            futures = executorService.invokeAll(list);
+        } finally {
+            executorService.shutdown();
+        }
+        for (var c : futures) {
+            String message = c.get(1, TimeUnit.MINUTES);
+            //0, 1, 2
+            System.out.println(message);
+        }
+    }
+
+    void invokeAny() throws InterruptedException, ExecutionException {
+        ExecutorService executorService = Executors.newSingleThreadExecutor();
+        List<Callable<String>> list = buildActions();
+        String message;
+        try {
+            //NOTE: it only accepts Collection<Callable<T>>
+            //note that it returns not a future but the data
+            message = executorService.invokeAny(list);
+        } finally {
+            executorService.shutdown();
+        }
+        //0
+        System.out.println(message);
+    }
 
 }
 

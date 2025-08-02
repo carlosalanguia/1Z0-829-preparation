@@ -2,71 +2,71 @@ package org.enricogiurin.ocp17.book.ch11.exceptions;
 
 public class WhichExceptionCanCatch {
 
-  void catchError() {
-    try {
+    void catchError() {
+        try {
 
-    } catch (Error e) {
+        } catch (Error e) {
+        }
     }
-  }
 
-  void catchException() {
-    try {
-    } catch (Exception e) {
+    void catchException() {
+        try {
+        } catch (Exception e) {
+        }
     }
-  }
 
-  void catchThrowable() {
-    try {
+    void catchThrowable() {
+        try {
 
-    } catch (Throwable e) {
+        } catch (Throwable e) {
+        }
     }
-  }
 
-  void catchRTE() {
-    try {
+    void catchRTE() {
+        try {
 
-    } catch (RuntimeException e) {
+        } catch (RuntimeException e) {
+        }
     }
-  }
 
-  //Exception 'java.io.IOException' is never thrown in the corresponding try block
+    //Exception 'java.io.IOException' is never thrown in the corresponding try block
 /*  void catchCustomCheckedException() {
     try {
 
     }catch (IOException e) {}
   }*/
 
-  void callMethod() {
-    throwingClassCastException();
-  }
-
-  void catchMethodThrowingError() {
-    //I do not need to catch error
-    throw new Error("fire fire");
-
-  }
-
-
-  public void transform(String c) {
-    try {
-      rollOut();
-    } catch (Exception e) {
+    void callMethod() {
+        throwingClassCastException();
     }
-  }
+
+    void catchMethodThrowingError() {
+        //I do not need to catch error
+        throw new Error("fire fire");
+
+    }
 
 
-  void throwingClassCastException() throws ClassCastException {
-  }
+    public void transform(String c) {
+        try {
+            rollOut();
+        } catch (Exception e) {
+        }
+    }
 
-  ;
 
-  void rollOut() throws ClassCastException {
-  }
+    void throwingClassCastException() throws ClassCastException {
+    }
 
-  void throwsError() throws Error {
-  }
+    ;
 
-  void throwingException() throws Exception {
-  }
+    void rollOut() throws ClassCastException {
+    }
+
+    void throwsError() throws Error {
+    }
+
+    void throwingException() throws Exception {
+    }
 
 }

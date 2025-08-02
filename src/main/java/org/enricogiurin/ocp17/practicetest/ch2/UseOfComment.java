@@ -7,10 +7,12 @@ public class UseOfComment {
     }
 
     void fromSOF() {
-        // \u000a System.out.println("execute");
+        //
+        System.out.println("execute");
 // \u0009 System.out.println("execute");
 // \n System.out.println("execute");
-// \u000d System.out.println("execute");
+//
+        System.out.println("execute");
 
 
     }

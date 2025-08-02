@@ -11,19 +11,19 @@ import java.io.InputStreamReader;
  */
 public class UserInput {
 
-  public static void main(String[] args) throws IOException {
-    new UserInput().readFromInput();
-  }
-
-  void readFromInput() throws IOException {
-    //While System.console() throws a NullPointerException if it is not available,
-    // System.in DOES NOT,
-    try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
-      System.out.print("Type your name: ");
-      String input = reader.readLine();
-      System.out.println("your name is: " + input);
+    public static void main(String[] args) throws IOException {
+        new UserInput().readFromInput();
     }
-  }
+
+    void readFromInput() throws IOException {
+        //While System.console() throws a NullPointerException if it is not available,
+        // System.in DOES NOT,
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            System.out.print("Type your name: ");
+            String input = reader.readLine();
+            System.out.println("your name is: " + input);
+        }
+    }
 
 
 }

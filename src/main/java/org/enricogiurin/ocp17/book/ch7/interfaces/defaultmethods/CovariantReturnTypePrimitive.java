@@ -2,22 +2,22 @@ package org.enricogiurin.ocp17.book.ch7.interfaces.defaultmethods;
 
 public class CovariantReturnTypePrimitive {
 
-  interface Walk {
+    interface Walk {
 
-    default int getSpeed() {
-      return 5;
+        default int getSpeed() {
+            return 5;
+        }
     }
-  }
 
-  interface Run {
+    interface Run {
 
-    default long getSpeed() {
-      return 10L;
+        default long getSpeed() {
+            return 10L;
+        }
     }
-  }
 
-  //class Leopard cannot complain no matter how we override getSpeed
-  //as long is not a covariant of int.
+    //class Leopard cannot complain no matter how we override getSpeed
+    //as long is not a covariant of int.
   /*
   class Leopard implements Walk, Run {  //DOES NOT COMPILE!
 

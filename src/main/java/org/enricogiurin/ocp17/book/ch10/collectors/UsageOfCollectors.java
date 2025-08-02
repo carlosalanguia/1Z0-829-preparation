@@ -10,53 +10,53 @@ import java.util.stream.Stream;
 
 public class UsageOfCollectors {
 
-  public static void main(String[] args) {
-    new UsageOfCollectors().averagingIntWithRecord();
-  }
-
-  void joining() {
-    List<String> people = List.of("John", "Mark", "Brad", "Enrico");
-
-    String collect = people.stream()
-        .collect(Collectors.joining(", "));
-    System.out.println(collect);  //John, Mark, Brad, Enrico
-    //joining with prefix and suffix
-
-    String result = people.stream()
-        .collect(Collectors.joining(", ", "People: ", ""));
-    System.out.println(result);  //People: John, Mark, Brad, Enrico
-  }
-
-  void averagingInt() {
-    Stream<String> fruitStream = fruitStream();
-    //average length of the string in the stream
-    Double average = fruitStream.collect(Collectors.averagingInt(value -> value.length()));
-    System.out.println("average: " + average); //4.9
-  }
-
-  void averagingIntWithRecord() {
-    record Person(String name, int age) {
-
+    public static void main(String[] args) {
+        new UsageOfCollectors().averagingIntWithRecord();
     }
-    List<Person> persons = List.of(
-        new Person("Alice", 25),
-        new Person("Bob", 30),
-        new Person("Charlie", 22),
-        new Person("David", 28),
-        new Person("Eve", 35)
-    );
-    double averageAge = persons.stream()
-        .collect(Collectors.averagingInt(Person::age));
 
-    //Average Age: 28.0
-    System.out.println("Average Age: " + averageAge);
-  }
+    void joining() {
+        List<String> people = List.of("John", "Mark", "Brad", "Enrico");
 
-  void counting() {
-    Long cnt = IntStream.rangeClosed(1, 10)
-        .boxed()
-        .collect(Collectors.counting());
-    System.out.println(cnt); //10
-  }
+        String collect = people.stream()
+                .collect(Collectors.joining(", "));
+        System.out.println(collect);  //John, Mark, Brad, Enrico
+        //joining with prefix and suffix
+
+        String result = people.stream()
+                .collect(Collectors.joining(", ", "People: ", ""));
+        System.out.println(result);  //People: John, Mark, Brad, Enrico
+    }
+
+    void averagingInt() {
+        Stream<String> fruitStream = fruitStream();
+        //average length of the string in the stream
+        Double average = fruitStream.collect(Collectors.averagingInt(value -> value.length()));
+        System.out.println("average: " + average); //4.9
+    }
+
+    void averagingIntWithRecord() {
+        record Person(String name, int age) {
+
+        }
+        List<Person> persons = List.of(
+                new Person("Alice", 25),
+                new Person("Bob", 30),
+                new Person("Charlie", 22),
+                new Person("David", 28),
+                new Person("Eve", 35)
+        );
+        double averageAge = persons.stream()
+                .collect(Collectors.averagingInt(Person::age));
+
+        //Average Age: 28.0
+        System.out.println("Average Age: " + averageAge);
+    }
+
+    void counting() {
+        Long cnt = IntStream.rangeClosed(1, 10)
+                .boxed()
+                .collect(Collectors.counting());
+        System.out.println(cnt); //10
+    }
 
 }

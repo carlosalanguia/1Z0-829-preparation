@@ -5,19 +5,19 @@ package org.enricogiurin.ocp17.book.ch7.record;
  */
 public record RecordWithVarargs(int... scores) {
 
-  public RecordWithVarargs(int score) {
-    this(new int[]{score});
-  }
+    public RecordWithVarargs(int score) {
+        this(new int[]{score});
+    }
 
-  public static void main(String[] args) {
-    RecordWithVarargs record = new RecordWithVarargs(new int[]{});
-    int[] results = record.scores();
-  }
+    public static void main(String[] args) {
+        RecordWithVarargs record = new RecordWithVarargs(new int[]{});
+        int[] results = record.scores();
+    }
 
-  @Override
-  public int[] scores() {
-    return this.scores;
-  }
+    @Override
+    public int[] scores() {
+        return this.scores;
+    }
 
 
 }

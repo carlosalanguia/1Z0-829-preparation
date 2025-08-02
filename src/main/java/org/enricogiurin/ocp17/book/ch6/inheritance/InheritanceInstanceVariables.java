@@ -5,18 +5,18 @@ package org.enricogiurin.ocp17.book.ch6.inheritance;
  */
 public class InheritanceInstanceVariables {
 
-  class Parent {
+    class Parent {
 
-    public int y;
-    protected int x;
-    int z;
-  }
+        public int y;
+        protected int x;
+        int z;
+    }
 
-  class Child extends Parent {
+    class Child extends Parent {
 
-    private int x;
-    private int y;
-    private int z;
-  }
+        private int x;
+        private int y;
+        private int z;
+    }
 
 }

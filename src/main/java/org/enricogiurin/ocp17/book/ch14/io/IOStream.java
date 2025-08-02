@@ -8,21 +8,21 @@ import java.io.PrintWriter;
 
 public class IOStream {
 
-  public static void main(String[] args) throws IOException {
-    new IOStream().copyTextFile();
-  }
-
-  void copyTextFile() throws IOException {
-    File src = new File("pom.xml");
-    File dest = new File("/tmp/pom.xml");
-    try (var reader = new BufferedReader(new FileReader(src));
-        var writer = new PrintWriter(dest)) {
-      String line;
-      while ((line = reader.readLine()) != null) {
-        writer.println(line);
-      }
+    public static void main(String[] args) throws IOException {
+        new IOStream().copyTextFile();
     }
-  }
+
+    void copyTextFile() throws IOException {
+        File src = new File("pom.xml");
+        File dest = new File("/tmp/pom.xml");
+        try (var reader = new BufferedReader(new FileReader(src));
+             var writer = new PrintWriter(dest)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                writer.println(line);
+            }
+        }
+    }
 
 
 }

@@ -8,14 +8,13 @@ public class SameFile {
 /**
  * Bird is sealed.
  * The permits clause is optional if the subclass is nested or declared in the same file.
-
  */
 sealed class Bird {
 
-  //nested class
-  public final class Flamingo extends Bird {
+    //nested class
+    public final class Flamingo extends Bird {
 
-  }
+    }
 }
 
 //same file

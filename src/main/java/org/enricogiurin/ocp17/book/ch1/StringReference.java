@@ -6,16 +6,16 @@ package org.enricogiurin.ocp17.book.ch1;
 //"s2" as it's no longer referenced
 public class StringReference {
 
-  static String s1 = new String("s1");
-  static String s2 = new String("s2");
+    static String s1 = new String("s1");
+    static String s2 = new String("s2");
 
-  public static void main(String... args) {
-    new StringReference().check();
-  }
+    public static void main(String... args) {
+        new StringReference().check();
+    }
 
-  public void check() {
-    String s3 = new String("s3");
-    s2 = s1;
-    s1 = s3;
-  }
+    public void check() {
+        String s3 = new String("s3");
+        s2 = s1;
+        s1 = s3;
+    }
 }

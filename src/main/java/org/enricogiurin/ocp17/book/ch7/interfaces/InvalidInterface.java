@@ -6,11 +6,11 @@ package org.enricogiurin.ocp17.book.ch7.interfaces;
  */
 public interface InvalidInterface {
 
-  @Override
-  String toString();
+    @Override
+    String toString();
 
-  //attempting to use an incompatible return type
-  //int toString();  //does not compile
+    //attempting to use an incompatible return type
+    //int toString();  //does not compile
 
 
 }

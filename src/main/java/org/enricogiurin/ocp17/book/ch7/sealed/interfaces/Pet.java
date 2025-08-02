@@ -2,8 +2,8 @@ package org.enricogiurin.ocp17.book.ch7.sealed.interfaces;
 
 //
 public sealed interface Pet
-    permits Cat, Dog, Pupy,  //Cat, Dog are classes
-    Rabbit, Fish {     //Rabbit, Fish are interfaces
+        permits Cat, Dog, Pupy,  //Cat, Dog are classes
+        Rabbit, Fish {     //Rabbit, Fish are interfaces
 
 }
 

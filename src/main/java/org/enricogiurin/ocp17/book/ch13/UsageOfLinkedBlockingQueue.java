@@ -7,64 +7,64 @@ import java.util.concurrent.TimeUnit;
 
 public class UsageOfLinkedBlockingQueue {
 
-  public static void main(String[] args) {
-    new UsageOfLinkedBlockingQueue().usage();
-  }
+    public static void main(String[] args) {
+        new UsageOfLinkedBlockingQueue().usage();
+    }
 
-  void usage() {
-    LinkedBlockingQueue<Integer> queue = new LinkedBlockingQueue<>(5);
-    producer(queue);
-    consumer(queue);
-  }
+    void usage() {
+        LinkedBlockingQueue<Integer> queue = new LinkedBlockingQueue<>(5);
+        producer(queue);
+        consumer(queue);
+    }
 
-  void producer(LinkedBlockingQueue<Integer> blockingQueue) {
-    ExecutorService executorService = Executors.newCachedThreadPool();
-    try {
-      for (int j = 0; j < 10; j++) {
-        final int value = j;
-        executorService.execute(() -> {
-          try {
-            //we might end up a bit before inserting the 6th element
-            //since the blocking queue has capacity of 5
-            blockingQueue.offer(value, 10, TimeUnit.SECONDS);
-            System.out.println("Inserted %d to the queue".formatted(value));
-          } catch (InterruptedException e) {
+    void producer(LinkedBlockingQueue<Integer> blockingQueue) {
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        try {
+            for (int j = 0; j < 10; j++) {
+                final int value = j;
+                executorService.execute(() -> {
+                    try {
+                        //we might end up a bit before inserting the 6th element
+                        //since the blocking queue has capacity of 5
+                        blockingQueue.offer(value, 10, TimeUnit.SECONDS);
+                        System.out.println("Inserted %d to the queue".formatted(value));
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                });
+            }
+        } finally {
+            executorService.shutdown();
+        }
+    }
+
+    void consumer(LinkedBlockingQueue<Integer> blockingQueue) {
+        Runnable read = () -> {
+            Integer value;
+            try {
+                value = blockingQueue.poll(10, TimeUnit.SECONDS);
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            System.out.println("consumed from queue: " + value);
+        };
+
+        //we wait a second before starting to process
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
             throw new RuntimeException(e);
-          }
-        });
-      }
-    } finally {
-      executorService.shutdown();
+        }
+        ExecutorService executorService = Executors.newSingleThreadExecutor();
+        try {
+            for (int j = 0; j < 10; j++) {
+                executorService.execute(read);
+            }
+        } finally {
+            executorService.shutdown();
+        }
     }
-  }
-
-  void consumer(LinkedBlockingQueue<Integer> blockingQueue) {
-    Runnable read = () -> {
-      Integer value;
-      try {
-        value = blockingQueue.poll(10, TimeUnit.SECONDS);
-        Thread.sleep(10);
-      } catch (InterruptedException e) {
-        throw new RuntimeException(e);
-      }
-      System.out.println("consumed from queue: " + value);
-    };
-
-    //we wait a second before starting to process
-    try {
-      Thread.sleep(1000);
-    } catch (InterruptedException e) {
-      throw new RuntimeException(e);
-    }
-    ExecutorService executorService = Executors.newSingleThreadExecutor();
-    try {
-      for (int j = 0; j < 10; j++) {
-        executorService.execute(read);
-      }
-    } finally {
-      executorService.shutdown();
-    }
-  }
 }
 //This could be a possible output
     /*

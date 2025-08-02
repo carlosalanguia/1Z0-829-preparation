@@ -10,28 +10,28 @@ import java.io.IOException;
 
 public class ThrowsExceptionNotThrown {
 
-  void throwsException() throws Exception {
-    throwingNothing();
-  }
+    void throwsException() throws Exception {
+        throwingNothing();
+    }
 
-  void throwsIOException() throws IOException {
-    throwingNothing();
-  }
+    void throwsIOException() throws IOException {
+        throwingNothing();
+    }
 
-  void throwsRuntimeException() throws RuntimeException {
-    throwingNothing();
-  }
+    void throwsRuntimeException() throws RuntimeException {
+        throwingNothing();
+    }
 
-  void throwsError() throws Error {
-    throwingNothing();
-  }
+    void throwsError() throws Error {
+        throwingNothing();
+    }
 
-  void throwsThrowable() throws Throwable {
-    throwingNothing();
-  }
+    void throwsThrowable() throws Throwable {
+        throwingNothing();
+    }
 
 
-  void throwingNothing() {
-  }
+    void throwingNothing() {
+    }
 
 }

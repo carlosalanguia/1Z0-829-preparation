@@ -4,16 +4,16 @@ import java.util.stream.IntStream;
 
 public class ExampleWithStream {
 
-  public static void main(String[] args) {
-    new ExampleWithStream().unordered();
-  }
+    public static void main(String[] args) {
+        new ExampleWithStream().unordered();
+    }
 
-  void unordered() {
-    IntStream.rangeClosed(1, 10)
-        .boxed()
-        .unordered()
-        .parallel()
-        .forEach(n -> System.out.print(n + " "));
-  }
+    void unordered() {
+        IntStream.rangeClosed(1, 10)
+                .boxed()
+                .unordered()
+                .parallel()
+                .forEach(n -> System.out.print(n + " "));
+    }
 
 }

@@ -4,32 +4,32 @@ import java.math.BigDecimal;
 
 public class Money<T> {
 
-  private T currency;
-  private BigDecimal amount;
+    private T currency;
+    private BigDecimal amount;
 
-  public Money(T currency, BigDecimal amount) {
-    this.currency = currency;
-    this.amount = amount;
-  }
+    public Money(T currency, BigDecimal amount) {
+        this.currency = currency;
+        this.amount = amount;
+    }
 
-  public static void main(String[] args) {
-    //Money<Dollar> dollar = new Money<>()
-  }
+    public static void main(String[] args) {
+        //Money<Dollar> dollar = new Money<>()
+    }
 
-  //here no need to define the full signature for generics methods
-  public T getCurrency() {
-    return currency;
-  }
+    //here no need to define the full signature for generics methods
+    public T getCurrency() {
+        return currency;
+    }
 
-  public T createT() {
-    //Type parameter 'T' cannot be instantiated directly
-    // return new T();
-    return null;
-  }
+    public T createT() {
+        //Type parameter 'T' cannot be instantiated directly
+        // return new T();
+        return null;
+    }
 
-  public BigDecimal getAmountInDollars() {
-    return amount;
-  }
+    public BigDecimal getAmountInDollars() {
+        return amount;
+    }
 
 
 }

@@ -13,61 +13,61 @@ import java.io.Writer;
  */
 public class UsageOfConsole {
 
-  public static void main(String[] args) throws IOException {
-    new UsageOfConsole().console();
-  }
+    public static void main(String[] args) throws IOException {
+        new UsageOfConsole().console();
+    }
 
 
-  //using console.readLine() we do not need to declare any
-  //checked exception
-  void console() {
-    Console console = System.console();
-    if (console == null) {
-      throw new RuntimeException("console is null");
+    //using console.readLine() we do not need to declare any
+    //checked exception
+    void console() {
+        Console console = System.console();
+        if (console == null) {
+            throw new RuntimeException("console is null");
+        }
+        String input = console.readLine("Type your name: ");
+        try (PrintWriter writer = console.writer()) {
+            writer.println("your name is: " + input);
+            char[] pwd = console.readPassword("Type your pwd: ");
+            //not really secure this code :-)
+            System.out.println("your pwd is: " + new String(pwd));
+        }
     }
-    String input = console.readLine("Type your name: ");
-    try (PrintWriter writer = console.writer()) {
-      writer.println("your name is: " + input);
-      char[] pwd = console.readPassword("Type your pwd: ");
-      //not really secure this code :-)
-      System.out.println("your pwd is: " + new String(pwd));
-    }
-  }
 
-  //we need this throws IOE
-  void console2() throws IOException {
-    String line;
-    var c = System.console();
-    Writer w = c.writer();
-    //writer.close() throws IOE
-    //Writer is abstract but implements Closeable which throws IOE
-    try (w) {
-      if ((line = c.readLine("Enter your username: ")) != null)
-      //this throws IOE
-      {
-        w.append(line);
-      }
-      ////this throws IOE
-      w.flush();
+    //we need this throws IOE
+    void console2() throws IOException {
+        String line;
+        var c = System.console();
+        Writer w = c.writer();
+        //writer.close() throws IOE
+        //Writer is abstract but implements Closeable which throws IOE
+        try (w) {
+            if ((line = c.readLine("Enter your username: ")) != null)
+            //this throws IOE
+            {
+                w.append(line);
+            }
+            ////this throws IOE
+            w.flush();
+        }
     }
-  }
 
-  //with this we throw the IOException
-  void console_reader() throws IOException {
-    Console console = System.console();
-    if (console == null) {
-      throw new RuntimeException("console is null");
-    }
-    System.out.print("Type your name: ");
-    try (Reader reader = console.reader();
-        //does not exist!
-        //reader.readLine() ;  //does NOT compile
+    //with this we throw the IOException
+    void console_reader() throws IOException {
+        Console console = System.console();
+        if (console == null) {
+            throw new RuntimeException("console is null");
+        }
+        System.out.print("Type your name: ");
+        try (Reader reader = console.reader();
+             //does not exist!
+             //reader.readLine() ;  //does NOT compile
 
-        BufferedReader bufferedReader = new BufferedReader(reader);
-        PrintWriter writer = console.writer()) {
-      String line = bufferedReader.readLine();
-      writer.println("your name is %s".formatted(line));
+             BufferedReader bufferedReader = new BufferedReader(reader);
+             PrintWriter writer = console.writer()) {
+            String line = bufferedReader.readLine();
+            writer.println("your name is %s".formatted(line));
+        }
     }
-  }
 
 }

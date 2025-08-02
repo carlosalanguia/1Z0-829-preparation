@@ -6,7 +6,7 @@ package org.enricogiurin.ocp17.book.ch8;
 //@FunctionalInterface
 interface Soar {
 
-  String toString();
+    String toString();
 }
 
 public class TrickyFunctionalInterface {

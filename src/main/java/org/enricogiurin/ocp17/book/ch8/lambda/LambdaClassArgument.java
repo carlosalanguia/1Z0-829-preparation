@@ -6,24 +6,24 @@ package org.enricogiurin.ocp17.book.ch8.lambda;
  */
 public class LambdaClassArgument {
 
-  void invoke() {
-    class Printer {
+    void invoke() {
+        class Printer {
 
-      void print(Generator generator) {
-        System.out.println(generator.random());
-      }
+            void print(Generator generator) {
+                System.out.println(generator.random());
+            }
+        }
+        Printer printer = new Printer();
+
+        //Target type of a lambda conversion must be an interface
+        //printer.print(()->Math.PI); //does not compile
     }
-    Printer printer = new Printer();
 
-    //Target type of a lambda conversion must be an interface
-    //printer.print(()->Math.PI); //does not compile
-  }
+    private static class Generator {
 
-  private static class Generator {
-
-    double random() {
-      return Math.random();
+        double random() {
+            return Math.random();
+        }
     }
-  }
 
 }

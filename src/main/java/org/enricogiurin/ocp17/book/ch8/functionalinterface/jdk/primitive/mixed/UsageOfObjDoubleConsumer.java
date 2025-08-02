@@ -4,13 +4,13 @@ import java.util.function.ObjDoubleConsumer;
 
 public class UsageOfObjDoubleConsumer {
 
-  public static void main(String[] args) {
-    new UsageOfObjDoubleConsumer().use();
-  }
+    public static void main(String[] args) {
+        new UsageOfObjDoubleConsumer().use();
+    }
 
-  void use() {
-    ObjDoubleConsumer<String> fi = (d, s) -> System.out.println("double: " + d + " obj: " + s);
-    fi.accept("hello", 4.5D); //hello obj: 4.5
-  }
+    void use() {
+        ObjDoubleConsumer<String> fi = (d, s) -> System.out.println("double: " + d + " obj: " + s);
+        fi.accept("hello", 4.5D); //hello obj: 4.5
+    }
 
 }

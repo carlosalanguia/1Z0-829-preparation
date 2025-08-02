@@ -4,27 +4,27 @@ import java.util.function.Consumer;
 
 public class UsageOfConsumer {
 
-  public static void main(String[] args) {
-    new UsageOfConsumer().andThen();
-  }
+    public static void main(String[] args) {
+        new UsageOfConsumer().andThen();
+    }
 
-  void consume() {
-    Consumer<String> consumer = (s) -> {
-      if (s.length() > 3) {
-        System.out.println(s);
-      } else {
-        System.out.println("too short");
-      }
-    };
-    //too short
-    consumer.accept("22");
-  }
+    void consume() {
+        Consumer<String> consumer = (s) -> {
+            if (s.length() > 3) {
+                System.out.println(s);
+            } else {
+                System.out.println("too short");
+            }
+        };
+        //too short
+        consumer.accept("22");
+    }
 
-  void andThen() {
-    Consumer<String> c1 = s -> System.out.print(s+" ");
-    Consumer<String> c2 = s -> System.out.println(s.length());
-    Consumer<String> all = c1.andThen(c2);
-    all.accept("hello"); //hello 5
-  }
+    void andThen() {
+        Consumer<String> c1 = s -> System.out.print(s + " ");
+        Consumer<String> c2 = s -> System.out.println(s.length());
+        Consumer<String> all = c1.andThen(c2);
+        all.accept("hello"); //hello 5
+    }
 
 }

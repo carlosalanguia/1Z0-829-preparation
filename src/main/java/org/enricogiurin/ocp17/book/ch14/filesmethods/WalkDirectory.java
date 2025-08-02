@@ -8,54 +8,52 @@ import java.util.stream.Stream;
 
 public class WalkDirectory {
 
-  public static void main(String[] args) throws IOException {
-    new WalkDirectory().walkAndPrintRealPath();
-  }
-
-  void getSize() throws IOException {
-    Path path = Path.of("pom.xml");
-    long size = Files.size(path);
-    //size is: 1216 bytes
-    System.out.println("size is: " + size + " bytes");
-  }
-
-  //print all the files within the current dir and the subdir
-  void walk() throws IOException {
-    Path path = Path.of(".");
-    try (Stream<Path> stream = Files.walk(path)) {
-      stream.forEach(System.out::println);
+    public static void main(String[] args) throws IOException {
+        new WalkDirectory().walkAndPrintRealPath();
     }
-  }
 
-  void walkDepthLimit() throws IOException {
-    Path path = Path.of(".");
-
-    //max file/dir at the depth 5
-    try (Stream<Path> stream = Files.walk(path, 5)) {
-      stream.forEach(System.out::println);
+    void getSize() throws IOException {
+        Path path = Path.of("pom.xml");
+        long size = Files.size(path);
+        //size is: 1216 bytes
+        System.out.println("size is: " + size + " bytes");
     }
-  }
 
-  //DFS
-  void walkAndPrintRealPath() throws IOException {
-    Path path = Path.of(".");
-    final AtomicLong cnt = new AtomicLong(0);
-    try (Stream<Path> pathStream = Files.walk(path)) {
-      pathStream.forEach(p -> {
-        try {
-          cnt.incrementAndGet();
-          Path realPath = p.toRealPath();
-          System.out.println(realPath);
-        } catch (IOException e) {
-          throw new RuntimeException(e);
+    //print all the files within the current dir and the subdir
+    void walk() throws IOException {
+        Path path = Path.of(".");
+        try (Stream<Path> stream = Files.walk(path)) {
+            stream.forEach(System.out::println);
         }
-      });
     }
-    //2406 files to date
-    System.out.println("counted %s files".formatted(cnt.get()));
-  }
 
+    void walkDepthLimit() throws IOException {
+        Path path = Path.of(".");
 
+        //max file/dir at the depth 5
+        try (Stream<Path> stream = Files.walk(path, 5)) {
+            stream.forEach(System.out::println);
+        }
+    }
+
+    //DFS
+    void walkAndPrintRealPath() throws IOException {
+        Path path = Path.of(".");
+        final AtomicLong cnt = new AtomicLong(0);
+        try (Stream<Path> pathStream = Files.walk(path)) {
+            pathStream.forEach(p -> {
+                try {
+                    cnt.incrementAndGet();
+                    Path realPath = p.toRealPath();
+                    System.out.println(realPath);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        }
+        //2406 files to date
+        System.out.println("counted %s files".formatted(cnt.get()));
+    }
 
 
 }
